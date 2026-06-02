@@ -1,0 +1,94 @@
+// 导入必要的隐式转换
+import spark.implicits._
+import org.apache.spark.sql.functions._
+
+// 设置输入输出路径
+val hdfsPath = "/input/data.csv"
+val outputPath = "/output"
+println(s"正在读取文件: $hdfsPath")
+
+try {
+  // 读取CSV文件
+  val df = spark.read
+    .option("header", "true")
+    .option("encoding", "UTF-8")
+    .csv(hdfsPath)
+
+  // 显示DataFrame的schema以验证数据读取是否正确
+  println("\n=== 数据Schema ===")
+  df.printSchema()
+
+  // 显示前几行数据以验证内容
+  println("\n=== 数据预览 ===")
+  df.show(5, false)
+
+  // 1. TOP 20餐厅（按评论数排序）
+  println("\n=== TOP 20 餐厅（按评论数排序）===")
+  val top20Restaurants = df
+    .withColumn("评论数值", col("评论数").cast("int")) // 将评论数转换为整数
+    .select("店铺名称", "评论数", "评分")
+    .orderBy(col("评论数值").desc) // 使用转换后的数值列进行排序
+    .limit(20)
+  
+  top20Restaurants.show(false)
+  // 保存TOP 20结果
+  top20Restaurants.write
+    .mode("overwrite")
+    .option("header", "true")
+    .option("encoding", "UTF-8")
+    .csv(s"$outputPath/top20_restaurants")
+
+  // 2. 计算最大评分和平均评分
+  println("\n=== 评分统计 ===")
+  val statsDF = df.select(
+    max("评分").as("最高评分"),
+    round(avg("评分"), 2).as("平均评分"),
+    round(avg("人均消费"), 2).as("平均人均消费")
+  )
+  
+  statsDF.show()
+  // 保存统计结果
+  statsDF.write
+    .mode("overwrite")
+    .option("header", "true")
+    .option("encoding", "UTF-8")
+    .csv(s"$outputPath/statistics")
+
+  // 3. 特定菜品词频统计
+  println("\n=== 特定菜品词频统计 ===")
+  
+  // 定义要统计的特定菜品
+  val targetDishes = Array("火锅", "牛肉", "面", "鲍鱼", "烧烤", "蛋糕", "海鲜")
+  
+  // 创建包含所有菜品统计的DataFrame
+  val dishCounts = targetDishes.map { dish =>
+    val containsDish = udf((text: String) => 
+      if (text == null) 0
+      else text.split("\\s+|,|、").count(_.contains(dish))
+    )
+    
+    df.agg(sum(containsDish(col("推荐菜"))).as("count"))
+      .select(lit(dish).as("菜品"), col("count").as("出现次数"))
+  }.reduce(_ union _)
+  
+  // 按频次降序排序并显示结果
+  val sortedDishCounts = dishCounts.orderBy(col("出现次数").desc)
+  sortedDishCounts.show(false)
+  
+  // 保存词频统计结果
+  sortedDishCounts.write
+    .mode("overwrite")
+    .option("header", "true")
+    .option("encoding", "UTF-8")
+    .csv(s"$outputPath/dish_frequency")
+
+  println("\n=== 所有结果已保存到HDFS ===")
+  println(s"1. TOP 20餐厅结果（按评论数排序）：$outputPath/top20_restaurants")
+  println(s"2. 统计结果：$outputPath/statistics")
+  println(s"3. 特定菜品词频统计：$outputPath/dish_frequency")
+
+} catch {
+  case e: Exception => 
+    println(s"发生错误: ${e.getMessage}")
+    e.printStackTrace()
+} 

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>首页</title>
+	<!-- Styles -->
+    <link href="/static/assets/css/lib/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/themify-icons.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/owl.carousel.min.css" rel="stylesheet" />
+    <link href="/static/assets/css/lib/owl.theme.default.min.css" rel="stylesheet" />
+    <link href="/static/assets/css/lib/weather-icons.css" rel="stylesheet" />
+    <link href="/static/assets/css/lib/mmc-chat.css" rel="stylesheet" />
+    <link href="/static/assets/css/lib/sidebar.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/simdahs.css" rel="stylesheet">
+    <link href="/static/assets/css/style.css" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+    <div class="sidebar sidebar-hide-to-small sidebar-shrink sidebar-gestures">
+        <div class="nano">
+            <div class="nano-content">
+                <ul style="font-size: 19px">
+					<li class="label">主页</li>
+                    <li class="active"><a href="/index"><i class="ti-home"></i> 首页 </a></li>
+                    <li><a href="/profile"><i class="ti-user"></i> 个人中心</a></li>
+					<li class="label">数据分析</li>
+                    <li>
+                        <a href="/data_preview"><i class="ti-layout"></i> 数据总览</a>
+                    </li>
+					<li>
+                        <a href="/type_ana"><i class="ti-panel"></i> 类型分析</a>
+                    </li>
+					<li>
+                        <a href="/price_ana"><i class="ti-money"></i> 价格分析</a>
+                    </li>
+					<li>
+                        <a href="/comment_ana"><i class="ti-comment"></i> 评价分析</a>
+                    </li>
+
+                    <li>
+                        <a href="/area_ana"><i class="ti-map"></i> 地区分析</a>
+                    </li>
+
+                    <li>
+                        <a href="/word_cloud"><i class="ti-cloud"></i> 店铺名称词云图</a>
+                    </li>
+
+					<li class="label">预测</li>
+					<li><a href="/predict_ana"><i class="ti-view-list-alt"></i> 评价预测 </a></li>
+                </ul>
+            </div>
+        </div>
+    </div><!-- /# sidebar -->
+
+
+
+
+    <div class="header">
+        <div class="pull-left">
+            <div class="logo" id="sideLogo">
+                <a href="index.html">
+<!--                    <img class="full-logo" src="../static/assets/images/logo-big.png" alt="SimDahs">-->
+                    <img class="full-logo" src="../static/assets/images/logo-small.png" alt="SimDahs">
+                    <span>美食数据可视化</span>
+                </a>
+            </div>
+            <div class="hamburger sidebar-toggle">
+                <span class="ti-menu"></span>
+            </div>
+        </div>
+
+        <div class="pull-right p-r-15">
+            <ul>
+                <li class="header-icon dib"><img class="avatar-img" src="../static/assets/images/avatar/1.jpg" alt="" /> <span class="user-avatar">{{userName}} <i class="ti-angle-down f-s-10"></i></span>
+                    <div class="drop-down dropdown-profile">
+                        <div class="dropdown-content-body">
+                            <ul>
+                                <li><a href="#"><i class="ti-user"></i> <span>个人中心</span></a></li>
+                                <li><a href="/logout"><i class="ti-power-off"></i> <span>退出登录</span></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+	<div class="chat-sidebar">
+        <!-- BEGIN chat -->
+        <div id="mmc-chat" class="color-default">
+            <!-- BEGIN CHAT BOX -->
+            <div class="chat-box">
+                <!-- BEGIN CHAT BOXS -->
+                <ul class="boxs"></ul>
+                <!-- END CHAT BOXS -->
+                <div class="icons-set">
+                    <div class="stickers">
+                        <div class="had-container">
+                            <div class="row">
+                                <div class="s12">
+                                    <ul class="tabs" style="width: 100%;height: 60px;">
+                                        <li class="tab col s3">
+                                            <a href="#tab1" class="active">
+                                                <img src="images/1.png" alt="" />
+                                            </a>
+                                        </li>
+                                        <li class="tab col s3"><a href="#tab2">Test 2</a></li>
+                                    </ul>
+                                </div>
+                                <div id="tab1" class="s12 tab-content">
+                                    <ul>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                        <li><img src="images/1.png" alt="" /></li>
+                                    </ul>
+                                </div>
+                                <div id="tab2" class="s12 tab-content">Test 2</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- END CHAT BOX -->
+            <!-- BEGIN SIDEBAR -->
+            <div id="sidebar" class="right scroll">
+                <div class="had-container">
+                    <!-- BEGIN USERS -->
+                    <div class="users">
+
+                        <ul class="user-list">
+                            <!-- BEGIN USER-->
+                            <li class="user-tooltip" data-id="1" data-status="online" data-username="Rufat Askerov" data-position="left" data-filter-item data-filter-name="rufat askerov">
+                                <!-- BEGIN USER IMAGE-->
+                                <div class="user-image">
+                                    <img src="../static/assets/images/avatar/1.jpg" class="avatar" alt="Rufat Askerov" />
+                                </div>
+                                <!-- END USER IMAGE-->
+                                <!-- BEGIN USERNAME-->
+                                <span class="user-name">Rufat Askerov</span>
+								<span class="user-show"></span>
+                                <!-- END USERNAME-->
+                            </li>
+                            <!-- END USER-->
+                            <!-- BEGIN USER-->
+                            <li class="user-tooltip" data-id="3" data-status="online" data-username="Alice" data-position="left" data-filter-item data-filter-name="alice">
+                                <div class="user-image">
+                                    <img src="../static/assets/images/avatar/1.jpg" class="avatar" alt="Alice" />
+                                </div>
+                                <span class="user-name">Alice</span>
+								<span class="user-show"></span>
+                            </li>
+
+                            <!-- BEGIN USER-->
+                            <li class="user-tooltip" data-id="7" data-status="offline" data-username="Michael Scofield" data-position="left" data-filter-item data-filter-name="michael scofield">
+                                <div class="user-image">
+                                    <img src="../static/assets/images/avatar/1.jpg" class="avatar" alt="Michael Scofield" />
+                                </div>
+                                <span class="user-name">Michael Scofield</span>
+								<span class="user-show"></span>
+                            </li>
+
+                            <!-- BEGIN USER-->
+                            <li class="user-tooltip" data-id="5" data-status="online" data-username="Irina Shayk" data-position="left" data-filter-item data-filter-name="irina shayk">
+                                <div class="user-image">
+                                    <img src="../static/assets/images/avatar/1.jpg" class="avatar" alt="Irina Shayk" />
+                                </div>
+                                <span class="user-name">Irina Shayk</span>
+								<span class="user-show"></span>
+                            </li>
+
+                            <!-- BEGIN USER-->
+                            <li class="user-tooltip" data-id="6" data-status="offline" data-username="Sara Tancredi" data-position="left" data-filter-item data-filter-name="sara tancredi">
+                                <div class="user-image">
+                                    <img src="../static/assets/images/avatar/1.jpg" class="avatar" alt="Sara Tancredi" />
+                                </div>
+                                <span class="user-name">Sara Tancredi</span>
+								<span class="user-show"></span>
+                            </li>
+
+                            <!-- BEGIN USER-->
+                            <li class="user-tooltip" data-id="7" data-status="offline" data-username="Wolf" data-position="left" data-filter-item data-filter-name="Wolf">
+                                <div class="user-image">
+                                    <img src="../static/assets/images/avatar/1.jpg" class="avatar" alt="Wolf" />
+                                </div>
+                                <span class="user-name">Wolf</span>
+								<span class="user-show"></span>
+                            </li>
+                        </ul>
+						<div class="chat-user-search">
+							<div class="input-group">
+								<span class="input-group-addon"><i class="ti-search"></i></span>
+								<input type="text" class="form-control" placeholder="Search"  data-search />
+							</div>
+						</div>
+                    </div>
+                    <!-- END USERS -->
+
+                </div>
+            </div>
+            <!-- END SIDEBAR -->
+        </div>
+        <!-- END chat -->
+    </div>
+    <!-- END chat Sidebar-->
+
+    <div class="content-wrap">
+        <div class="main">
+            <div class="container-fluid">
+                <div class="main-content">
+					<div class="row"> 
+						<div class="col-lg-9">
+							<div class="card alert">
+								<div class="card-header">
+									<h4>Top10餐厅价格评分分析</h4>
+								</div>
+								<div class="sales-chart">
+                                    <div id="price_top_10" style="width: 100%;height: 370px"></div>
+								</div>
+							</div>
+						</div><!-- /# column -->
+                        <div class="col-lg-3">
+                            <div class="card alert nestable-cart single-card">
+                                <div class="card-header">
+                                    <h4>最高价格</h4>
+                                </div>
+                                <div class="sparkline-box">
+                                    <span id="sparklinedash"><canvas width="67" height="30" style="display: inline-block; width: 67px; height: 30px; vertical-align: top;"></canvas></span>
+                                </div>
+                                <div class="visit-count">
+                                    {{max_value | safe}}
+                                </div>
+                            </div>
+
+                            <div class="card alert nestable-cart single-card">
+                                <div class="card-header">
+                                    <h4>最多评论</h4>
+                                </div>
+                                <div class="sparkline-box">
+                                    <span id="sparklinedash3"><canvas width="67" height="30" style="display: inline-block; width: 67px; height: 30px; vertical-align: top;"></canvas></span>
+                                </div>
+                                <div class="visit-count">
+                                     {{max_comment | safe}}
+                                </div>
+                            </div>
+                            <div class="card alert nestable-cart single-card">
+                                <div class="card-header">
+                                    <h4>最贵店铺</h4>
+                                </div>
+                                <div class="sparkline-box">
+                                    <span id="sparklinedash2"><canvas width="67" height="30" style="display: inline-block; width: 67px; height: 30px; vertical-align: top;"></canvas></span>
+                                </div>
+                                <div class="visit-count">
+                                   {{max_name | safe}}
+                                </div>
+                            </div> 
+
+                           <div class="card alert nestable-cart single-card">
+                                <div class="card-header">
+                                    <h4>最多类型</h4>
+                                </div>
+                                <div class="sparkline-box">
+                                    <span id="sparklinedash4"><canvas width="67" height="30" style="display: inline-block; width: 67px; height: 30px; vertical-align: top;"></canvas></span>
+                                </div>
+                                <div class="visit-count">
+                                   {{ most_type_name | safe}}
+                                </div>
+                            </div>
+
+                        </div>
+                    </div><!-- /# row -->
+
+
+					<div class="row">
+						<div class="col-lg-5">
+                            <div class="card alert">
+                                <div class="card-header">
+                                    <h4>总体类型分析</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div id="total_type" style="width: 100%;height: 360px"></div>
+                                </div>
+                            </div>
+                        </div><!-- /# column -->
+						<div class="col-lg-7">
+                            <div class="card alert">
+                                <div class="card-header">
+                                    <h4>城市均价分析</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div id="city_avg_price" style="width: 100%;height: 360px"></div>
+                                </div>
+                            </div>
+                        </div><!-- /# column -->
+					</div>
+                </div>
+                <div class="row">
+                    <div class="col" style="text-align: center">
+                        <span>美食数据可视化.采用Flask + Echarts + MySQL + Hive + Hadoop + ......技术</span>
+                    </div>
+                </div>
+
+            </div>
+        </div><!-- /# main -->
+    </div><!-- /# content wrap -->
+	
+	
+	
+    <script src="../static/assets/js/lib/jquery.min.js"></script><!-- jquery vendor -->
+    <script src="../static/assets/js/lib/jquery.nanoscroller.min.js"></script><!-- nano scroller -->
+    <script src="../static/assets/js/lib/sidebar.js"></script><!-- sidebar -->
+    <script src="../static/assets/js/lib/bootstrap.min.js"></script><!-- bootstrap -->
+    <script src="../static/assets/js/lib/mmc-common.js"></script>
+    <script src="../static/assets/js/lib/mmc-chat.js"></script>
+	<!--  Chart js -->
+	<script src="../static/assets/js/lib/chart-js/Chart.bundle.js"></script>
+	<script src="../static/assets/js/lib/chart-js/chartjs-init.js"></script>
+	<!-- // Chart js -->
+
+
+    <script src="../static/assets/js/lib/sparklinechart/jquery.sparkline.min.js"></script><!-- scripit init-->
+    <script src="../static/assets/js/lib/sparklinechart/sparkline.init.js"></script><!-- scripit init-->
+	
+	<!--  Datamap -->
+    <script src="../static/assets/js/lib/datamap/d3.min.js"></script>
+    <script src="../static/assets/js/lib/datamap/topojson.js"></script>
+    <script src="../static/assets/js/lib/datamap/datamaps.world.min.js"></script>
+    <script src="../static/assets/js/lib/datamap/datamap-init.js"></script>
+	<!-- // Datamap -->-->
+<!--    <script src="../static/assets/js/lib/weather/jquery.simpleWeather.min.js"></script>-->
+<!--    <script src="../static/assets/js/lib/weather/weather-init.js"></script>-->
+    <script src="../static/assets/js/lib/owl-carousel/owl.carousel.min.js"></script>
+    <script src="../static/assets/js/lib/owl-carousel/owl.carousel-init.js"></script>
+    <script src="../static/assets/js/scripts.js"></script><!-- scripit init-->
+    <script src="/static/assets/js/lib/echarts/echarts.min.js"></script><!-- scripit init-->
+
+    <script type="text/javascript">
+        price_top_10()
+        function price_top_10(){
+            var chartDom = document.getElementById('price_top_10');
+            var myChart = echarts.init(chartDom);
+            var option;
+
+            option = {
+                legend:{
+                     data: ['价格', '评分星级'],
+                     itemStyle:{
+                         color:'#FF9A22'
+                     }
+                },
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                      type: 'cross',
+                      label: {
+                        backgroundColor: '#6a7985'
+                      }
+                    }
+                  },
+                backgroundColor: '#fff',
+                grid: {
+                    top: '15%',
+                    right: '10%',
+                    left: '10%',
+                    bottom: '12%'
+                },
+                xAxis: [{
+                    type: 'category',
+                    color: '#59588D',
+                    data: {{x_data | safe}},
+                    axisLabel: {
+                        margin: 20,
+                        color: '#999',
+                        textStyle: {
+                            fontSize: 18
+                        },
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: 'rgba(107,107,107,0.37)',
+                        }
+                    },
+                    axisTick: {
+                        show: false
+                    },
+                }],
+                yAxis: [{
+                    axisLabel: {
+                        formatter: '{value}',
+                        color: '#999',
+                        textStyle: {
+                            fontSize: 18
+                        },
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: 'rgba(107,107,107,0.37)',
+                        }
+                    },
+                    axisTick: {
+                        show: false
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: 'rgba(131,101,101,0.2)',
+                            type: 'dashed',
+                        }
+                    }
+                },{
+                    axisLabel: {
+                        formatter: '{value}',
+                        color: '#999',
+                        textStyle: {
+                            fontSize: 18
+                        },
+                    },
+                    axisLine: {
+                        lineStyle: {
+                            color: 'rgba(107,107,107,0.37)',
+                        }
+                    },
+                    axisTick: {
+                        show: false
+                    },
+                    splitLine: {
+                        lineStyle: {
+                            color: 'rgba(131,101,101,0.2)',
+                            type: 'dashed',
+                        }
+                    }
+                }],
+                series: [{
+                    name:'价格',
+                    type: 'bar',
+                    data: {{y_data_2 | safe}},
+                    barWidth: '50px',
+                    itemStyle: {
+                        normal: {
+                            color: function(params){//展示正值的柱子，负数设为透明
+                                let colorArr = params.value > 0?['#FF9A22', '#FFD56E']:['rgba(0,0,0,0)', 'rgba(0,0,0,0)']
+                                return new echarts.graphic.LinearGradient(0, 0, 0, 1, [{
+                                    offset: 0,
+                                    color: colorArr[0] // 0% 处的颜色
+                                }, {
+                                    offset: 1,
+                                    color:  colorArr[1]// 100% 处的颜色
+                                }], false)
+                            },
+                            barBorderRadius: [30,30,0,0]
+                        },
+                    },
+                    label: {
+                        normal: {
+                            show: true,
+                            fontSize: 18,
+                            fontWeight: 'bold',
+                            color: '#333',
+                            position: 'top',
+                        }
+                    }
+                },{
+                    name:'评分星级',
+                    yAxisIndex:1,
+                    type: 'line',
+                    data: {{y_data_1 | safe}},
+                    smooth: true,
+                    symbol: 'none',
+                    lineStyle: {
+                        color: '#3275FB',
+                        width: 4,
+                        shadowColor: 'rgba(0, 0, 0, 0.3)',//设置折线阴影
+                        shadowBlur: 15,
+                        shadowOffsetY: 20,
+                    }
+                }
+            ]
+            };
+
+            option && myChart.setOption(option);
+        }
+
+        total_type()
+        function total_type(){
+            var chartDom = document.getElementById('total_type');
+            var myChart = echarts.init(chartDom);
+            var option;
+
+            option = {
+              title: {
+              },
+              tooltip: {
+                trigger: 'item'
+              },
+              legend: {
+                orient: 'vertical',
+                left: 'left'
+              },
+              series: [
+                {
+                  name: '总体类型',
+                  type: 'pie',
+                  radius: '50%',
+                  data: {{type_pie_data | safe}},
+                  emphasis: {
+                    itemStyle: {
+                      shadowBlur: 10,
+                      shadowOffsetX: 0,
+                      shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
+                  }
+                }
+              ]
+            };
+
+            option && myChart.setOption(option);
+
+        }
+
+        city_avg_price()
+        function city_avg_price(){
+            var chartDom = document.getElementById('city_avg_price');
+            var myChart = echarts.init(chartDom);
+            var option;
+
+            option = {
+            title: {
+                },
+            tooltip: {
+                trigger: 'item',//数据项图形触发
+                    //{a}: 系列名称，就是 series 中的 name
+                    //{b}: 类目值， 就是 x 轴的分类名
+                    //{c}: 数值， 当前分类对应的数值
+                    //<br/>换行
+                formatter: '{a} <br/>{b} : {c}%'//回调函数
+                },
+            toolbox: {//工具栏
+                },
+            legend: {//图例
+                type:'scroll',//可滚动的图例
+                left:'2%',//图例组件离容器左侧的距离：靠左
+                orient:'vertical',//图例列表的布局朝向：垂直
+                top:'center',//图例组件离容器左侧的距离：居中
+                data: {{cities | safe}}
+            },
+            series: [{
+                name: '城市均价',
+                type: 'funnel',//类型：漏斗图
+                left: '10%',//漏斗图组件离容器左侧的距离
+                top:50,//漏斗图组件离容器上侧的距离
+                bottom: 60,//漏斗图组件离容器下侧的距离
+                width: '80%',//漏斗图组件的宽度
+                min: 0,//指定的数据最小值
+                max: 100,//指定的数据最大值
+                minSize: '0%',//数据最小值 min 映射的宽度
+                maxSize: '100%',//数据最大值 max 映射的宽度
+                sort: 'descending',////漏斗数据降序排列
+                gap: 2,//数据图形间距
+                label: {//漏斗图图形上的文本标签
+                    show: true,//显示文本标签
+                    position: 'inside'//标签的位置：漏斗图梯形内部
+                },
+                labelLine: {//标签的视觉引导线样式
+                    length: 10,//视觉引导线的长度
+                    lineStyle: {//线的样式
+                        width: 1,//宽度
+                        type: 'solid'
+                        }
+                    },
+                itemStyle: {//图形样式
+                    borderColor: '#fff',//图形的描边颜色
+                    borderWidth: 1//图形描边宽度
+                    },
+                emphasis: {//高亮的标签和图形样式
+                    label: {
+                        fontSize: 20//当鼠标悬停在漏斗某部分上，重点突出文字大小
+                    }
+                },
+                data: {{city_avg_data | safe}}
+             }
+         ]
+    };
+
+
+            option && myChart.setOption(option);
+        }
+
+    </script>
+</body>
+</html>

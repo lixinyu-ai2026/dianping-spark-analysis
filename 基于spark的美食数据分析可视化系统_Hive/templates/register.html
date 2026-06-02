@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>注册</title>
+	
+	<!-- ================= Favicon ================== -->
+    <!-- Standard -->
+    <link rel="shortcut icon" href="http://placehold.it/64.png/000/fff">
+    <!-- Retina iPad Touch Icon-->
+    <link rel="apple-touch-icon" sizes="144x144" href="http://placehold.it/144.png/000/fff">
+    <!-- Retina iPhone Touch Icon-->
+    <link rel="apple-touch-icon" sizes="114x114" href="http://placehold.it/114.png/000/fff">
+    <!-- Standard iPad Touch Icon--> 
+    <link rel="apple-touch-icon" sizes="72x72" href="http://placehold.it/72.png/000/fff">
+    <!-- Standard iPhone Touch Icon--> 
+    <link rel="apple-touch-icon" sizes="57x57" href="http://placehold.it/57.png/000/fff">
+	
+	<!-- Styles -->
+    <link href="/static/assets/css/lib/font-awesome.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/themify-icons.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/assets/css/lib/simdahs.css" rel="stylesheet">
+    <link href="/static/assets/css/style.css" rel="stylesheet">
+	<link href="/static/assets/js/lib/toastr/css/toastr.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-primary">
+
+	<div class="unix-login">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-6 col-lg-offset-3">
+					<div class="login-content">
+						<div class="login-logo">
+							<a href="index.html"><span>美食数据分析可视化</span></a>
+						</div>
+						<div class="login-form">
+							<h4>在此页面注册账号</h4>
+							<form method="post" action="/register">
+								<div class="form-group">
+									<label>用户名</label>
+									<input type="text" name="userName" id="userName" class="form-control" placeholder="请输入用户名">
+								</div>
+								<div class="form-group">
+									<label>密码</label>
+									<input type="password" name="password" id="password" class="form-control" placeholder="请输入密码">
+								</div>
+								<div class="form-group">
+									<label>确认密码</label>
+									<input type="password" name="checkPassword" id="checkPassword" class="form-control" placeholder="请再次输入密码">
+								</div>
+								<button type="submit" id="registerBtn" class="btn btn-primary btn-flat m-b-30 m-t-30">注册</button>
+								<div class="register-link m-t-15 text-center">
+									<p>已经注册了账号 ? <a href="/login"> 点击登录</a></p>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script type="text/javascript" src="/static/assets/js/lib/jquery.min.js"></script>
+	<script type="text/javascript" src="/static/assets/js/lib/toastr/js/toastr.min.js"></script>
+	<script type="text/javascript">
+		$(function (){
+		  $('#registerBtn').click(function () {
+			$.ajax({
+			  url: 'http://127.0.0.1:5000/register', // 确保 URL 正确且 Flask 应用正在运行
+			  type: 'POST',
+			  data:{
+				userName: $('#userName').val(),
+				password: $('#password').val(),
+				checkPassword: $('#checkPassword').val()
+			  },
+			  success: function(response) {
+				 toastr.options = {
+					"positionClass": "toast-top-center",// 弹出窗的位置
+					"timeOut": "2000",// 弹窗展现时间
+				  };
+				 if(response.code === "200"){
+				   toastr.success(response.msg)
+				   setTimeout(function() {
+					 window.location.href = "/login";
+				   }, 1000);
+				 }else {
+					toastr.info(response.msg)
+				 }
+			  },
+			  error: function(error) {
+				  console.info('Error:', error); // 打印错误信息到控制台
+			  }
+			});
+			return false;
+		  })
+		})
+  </script>
+
+</body>
+
+</html>

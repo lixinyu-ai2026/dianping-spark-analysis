@@ -1,0 +1,5 @@
+一、爬虫
+1.1 启动chrome.exe的远程调试
+    chrome.exe --remote-debugging-port=9222
+1.2 验证启动是否成功
+    http://localhost:9222/json
